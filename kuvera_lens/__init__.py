@@ -1,1 +1,0 @@
-"""Kuvera Lens application package."""
