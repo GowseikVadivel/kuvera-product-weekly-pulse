@@ -1,0 +1,586 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Approval &amp; Publish — Kuvera Product Pulse</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'champagne': '#D8B769',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'success-container': '#0F291A',
+        'on-success-container': '#86EFAC',
+        'warning': '#F59E0B',
+        'on-warning': '#271700',
+        'warning-container': '#2B1E08',
+        'on-warning-container': '#FCD34D',
+        'danger': '#EF4444',
+        'on-danger': '#3C0909',
+        'danger-container': '#2C1010',
+        'on-danger-container': '#FCA5A5',
+        'light-primary': '#745B16',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D8B769',
+        'light-on-primary-container': '#5E4700',
+        'light-secondary': '#6B5D3E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F1DEB6',
+        'light-on-secondary-container': '#6F6142',
+        'light-tertiary': '#505C8E',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ACB8F0',
+        'light-on-tertiary-container': '#3C4878',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F1',
+        'light-on-background': '#1E1B16',
+        'light-surface': '#FFF8F1',
+        'light-surface-dim': '#E0D9D0',
+        'light-surface-bright': '#FFF8F1',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF2E9',
+        'light-surface-container': '#F4EDE3',
+        'light-surface-container-high': '#EFE7DE',
+        'light-surface-container-highest': '#E9E1D8',
+        'light-on-surface': '#1E1B16',
+        'light-surface-variant': '#ECE1CF',
+        'light-on-surface-variant': '#4D4638',
+        'light-outline': '#7E7667',
+        'light-outline-variant': '#D0C5B3',
+        'light-inverse-surface': '#33302A',
+        'light-inverse-on-surface': '#F7F0E6',
+        'light-inverse-primary': '#E4C373',
+        'dark-primary': '#F6D382',
+        'dark-on-primary': '#3E2E00',
+        'dark-primary-container': '#D8B769',
+        'dark-on-primary-container': '#5E4700',
+        'dark-secondary': '#D7C59F',
+        'dark-on-secondary': '#3A2F14',
+        'dark-secondary-container': '#524528',
+        'dark-on-secondary-container': '#C5B38E',
+        'dark-tertiary': '#CCD4FF',
+        'dark-on-tertiary': '#212D5C',
+        'dark-tertiary-container': '#ACB8F0',
+        'dark-on-tertiary-container': '#3C4878',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#16130E',
+        'dark-on-background': '#E9E1D8',
+        'dark-surface': '#16130E',
+        'dark-surface-dim': '#16130E',
+        'dark-surface-bright': '#3C3932',
+        'dark-surface-container-lowest': '#100E09',
+        'dark-surface-container-low': '#1E1B16',
+        'dark-surface-container': '#221F1A',
+        'dark-surface-container-high': '#2D2A24',
+        'dark-surface-container-highest': '#38342E',
+        'dark-on-surface': '#E9E1D8',
+        'dark-surface-variant': '#4D4638',
+        'dark-on-surface-variant': '#D0C5B3',
+        'dark-outline': '#99907F',
+        'dark-outline-variant': '#4D4638',
+        'dark-inverse-surface': '#E9E1D8',
+        'dark-inverse-on-surface': '#33302A',
+        'dark-inverse-primary': '#745B16',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'display-lg-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@400;500;600&amp;family=Wix+Madefor+Display:wght@500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Persistent Left Sidebar -->
+    <aside id="app-sidebar" class="hidden lg:flex lg:w-64 lg:shrink-0 min-h-[1024px] flex-col justify-between bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border-r border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="flex flex-col gap-gutter-xl">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-8 h-8 rounded bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">analytics</span>
+          </div>
+          <div>
+            <p class="font-headline text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Kuvera Product Pulse</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Internal Intelligence</p>
+          </div>
+        </div>
+
+        <nav aria-label="Primary navigation" class="flex flex-col gap-gutter-xs">
+          <a href="../overview/Overview.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="w-5 h-5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center font-mono text-label-sm" aria-hidden="true">
+                <span class="material-symbols-outlined text-label-sm">home</span>
+              </span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Overview</span>
+            </span>
+          </a>
+
+          <a href="../upload-dataset/UploadDataset.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="w-5 h-5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center font-mono text-label-sm tabular-nums">1</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Upload dataset</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-success" title="Completed"></span>
+          </a>
+
+          <a href="../review-analysis/ReviewAnalysis.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="w-5 h-5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center font-mono text-label-sm tabular-nums">2</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Analysis</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-success" title="Completed"></span>
+          </a>
+
+          <a href="../fee-explainer/FeeExplainer.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="w-5 h-5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center font-mono text-label-sm tabular-nums">3</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Fee explainer</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-warning" title="In Progress"></span>
+          </a>
+
+          <a href="../product-pulse/ProductPulse.html" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low hover:text-light-on-surface dark:hover:text-dark-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="w-5 h-5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center font-mono text-label-sm tabular-nums">4</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Product pulse</span>
+            </span>
+            <span class="w-2 h-2 rounded-full bg-success" title="Completed"></span>
+          </a>
+
+          <a href="../approval-publish/ApprovalPublish.html" aria-current="page" class="flex items-center justify-between gap-gutter-sm px-gutter-sm py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-primary/60 dark:border-dark-primary/60">
+            <span class="flex items-center gap-gutter-sm">
+              <span class="w-5 h-5 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary flex items-center justify-center font-mono text-label-sm tabular-nums">5</span>
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Approval &amp; publish</span>
+            </span>
+            <span id="sidebar-status-dot" class="w-2 h-2 rounded-full bg-warning" title="Draft"></span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Active Cycle</span>
+          <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">2026-W49</span>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Google Play · India</p>
+      </div>
+    </aside>
+
+    <!-- Central Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="border-b border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest px-gutter-lg lg:px-gutter-xl py-gutter-md">
+        <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" id="mobile-nav-btn" aria-label="Toggle navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+            </button>
+            <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-warning-container border border-light-primary/40 dark:border-dark-primary/40 text-light-primary dark:text-dark-primary font-label text-label-sm" data-design-text-token="label-sm">Approval &amp; Publish</span>
+            <span id="global-decision-badge" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container border border-warning/30">
+              <span class="w-1.5 h-1.5 rounded-full bg-warning" aria-hidden="true"></span>
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">Draft v2 · Awaiting Human Review</span>
+            </span>
+          </div>
+          <div class="flex items-center gap-gutter-md">
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">Simulated Integrations</span>
+            <div class="w-8 h-8 rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-label="User profile">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 px-gutter-lg lg:px-gutter-xl py-gutter-xl">
+        <div class="max-w-6xl mx-auto flex flex-col gap-gutter-xl">
+          <!-- Page Heading & Four Distinct Actions -->
+          <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+            <div>
+              <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Human review &amp; publishing</h1>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">
+                Inspect both deliverables below. Approval applies strictly to the exact reviewed draft version.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-sm shrink-0">
+              <button type="button" id="btn-approve" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary hover:bg-champagne border border-success/40 font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-lg">Approve</span>
+              </button>
+
+              <button type="button" id="btn-reject" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-transparent text-on-danger-container border border-danger hover:bg-danger-container font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">cancel</span>
+                <span data-design-text-token="label-lg">Reject</span>
+              </button>
+
+              <a href="../product-pulse/ProductPulse.html" id="btn-edit" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">edit</span>
+                <span data-design-text-token="label-lg">Edit</span>
+              </a>
+
+              <button type="button" id="btn-regenerate" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:bg-light-surface-container-high dark:hover:bg-dark-surface-container-high font-label text-label-lg transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" aria-hidden="true">refresh</span>
+                <span data-design-text-token="label-lg">Regenerate</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Invalidation / Rejected Callout Banner -->
+          <section id="decision-callout" class="hidden rounded-md p-gutter-md flex items-start gap-gutter-sm">
+            <span id="callout-icon" class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">info</span>
+            <div>
+              <h2 id="callout-title" class="font-title text-title-sm" data-design-text-token="title-sm"></h2>
+              <p id="callout-body" class="font-body text-body-sm mt-gutter-xs" data-design-text-token="body-sm"></p>
+            </div>
+          </section>
+
+          <!-- Preview Tabs + Approval History Panel -->
+          <section class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-start">
+            <!-- Two Preview Tabs -->
+            <div class="lg:col-span-2 bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md" data-component-id="tabs-horizontal" data-component-type="tabs" data-component-variant="horizontal">
+              <div role="tablist" aria-label="Deliverable previews" class="flex items-center gap-gutter-lg border-b border-light-outline-variant dark:border-dark-outline-variant">
+                <button role="tab" id="tab-pulse" aria-selected="true" aria-controls="panel-pulse" tabindex="0" class="pb-gutter-sm border-b-2 border-light-primary dark:border-dark-primary text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Weekly Product Pulse</span>
+                </button>
+                <button role="tab" id="tab-fee" aria-selected="false" aria-controls="panel-fee" tabindex="-1" class="pb-gutter-sm border-b-2 border-transparent text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg">
+                  <span data-design-text-token="label-lg">Fee Explainer</span>
+                </button>
+              </div>
+
+              <!-- Tab 1: Weekly Product Pulse -->
+              <div role="tabpanel" id="panel-pulse" aria-labelledby="tab-pulse" tabindex="0" class="flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <span id="preview-version-label" class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">Snapshot: Draft v2 · 186 / 250 words</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Hash: #9f4a2c</span>
+                </div>
+                <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-md">
+                  UPI AutoPay mandate confirmation latency (48–72 hours) was the primary driver of 1-star reviews this week, causing users to trigger duplicate manual SIP payments. Meanwhile, direct-plan clarity and LTCG tax-harvesting alerts continue to anchor 5-star retention.
+                </p>
+                <div class="p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Three Action Ideas Included</span>
+                  <p class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">1. Live NPCI mandate polling &amp; duplicate-payment guard · 2. Inline AMC exit load &amp; stamp duty preview · 3. Guided KRA KYC status remediation card</p>
+                </div>
+              </div>
+
+              <!-- Tab 2: Fee Explainer -->
+              <div role="tabpanel" id="panel-fee" aria-labelledby="tab-fee" tabindex="0" class="hidden flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="mono-sm">2 Verified · 1 Flagged Claim</span>
+                  <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Last verified: Dec 04, 2026</span>
+                </div>
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">AMC Exit Load (1% within 365 days)</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+                  </div>
+                  <div class="p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between">
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Statutory Stamp Duty (0.005%)</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Verified</span>
+                  </div>
+                  <div class="p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-warning/40 flex items-center justify-between">
+                    <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="body-sm">Alleged ₹199 Demat Fee on Gold Holdings</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm" data-design-text-token="label-sm">Unverified</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Column: Publish To Checklist + Approval History -->
+            <div class="flex flex-col gap-gutter-md">
+              <aside class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Publish to</h2>
+                <div class="flex flex-col gap-gutter-sm">
+                  <label class="flex items-start gap-gutter-sm p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+                    <input type="checkbox" checked class="mt-0.5 rounded border-light-outline dark:border-dark-outline text-light-primary dark:text-dark-primary bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest focus:ring-champagne">
+                    <div>
+                      <p class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Google Docs</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Append to the weekly product updates document</p>
+                    </div>
+                  </label>
+                  <label class="flex items-start gap-gutter-sm p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+                    <input type="checkbox" checked class="mt-0.5 rounded border-light-outline dark:border-dark-outline text-light-primary dark:text-dark-primary bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest focus:ring-champagne">
+                    <div>
+                      <p class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Notion</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Append to the product insights page</p>
+                    </div>
+                  </label>
+                  <label class="flex items-start gap-gutter-sm p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant cursor-pointer">
+                    <input type="checkbox" checked class="mt-0.5 rounded border-light-outline dark:border-dark-outline text-light-primary dark:text-dark-primary bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest focus:ring-champagne">
+                    <div>
+                      <p class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Gmail (Draft)</p>
+                      <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Create a draft email with the product pulse</p>
+                    </div>
+                  </label>
+                </div>
+              </aside>
+
+              <!-- Approval History / Status Panel -->
+              <aside class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between">
+                  <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Approval history</h2>
+                  <span id="current-state-pill" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Draft</span>
+                </div>
+                <ul id="history-list" class="flex flex-col gap-gutter-sm text-body-sm">
+                  <li class="p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-sm">Draft v2 created</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">10:14 IST</span>
+                    </div>
+                    <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Ready for human review</span>
+                  </li>
+                  <li class="p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                    <div class="flex items-center justify-between">
+                      <span class="font-label text-label-sm text-on-danger-container" data-design-text-token="label-sm">Draft v1 Rejected</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">09:40 IST</span>
+                    </div>
+                    <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Reason: Exceeded 250-word cap</span>
+                  </li>
+                </ul>
+              </aside>
+            </div>
+          </section>
+
+          <!-- Separate Publishing Status Execution Panel -->
+          <section class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+              <div>
+                <h2 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Publishing status</h2>
+                <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="body-sm">
+                  Prototype simulation only — external Google Docs, Notion, and Gmail connectors are not live-connected.
+                </p>
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">
+                <span class="material-symbols-outlined text-label-lg" aria-hidden="true">drafts</span>
+                Gmail outputs are drafts only — never auto-sent
+              </span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <div class="p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Google Docs / Notion Append</span>
+                  <span id="docs-timestamp" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Awaiting approval</span>
+                </div>
+                <span id="docs-status-pill" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Not started</span>
+              </div>
+
+              <div class="p-gutter-md rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-xs">
+                  <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Gmail Draft Creation (Draft Only)</span>
+                  <span id="gmail-timestamp" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Awaiting approval</span>
+                </div>
+                <div class="flex items-center gap-gutter-sm">
+                  <span id="gmail-status-pill" class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-sm" data-design-text-token="label-sm">Not started</span>
+                  <button type="button" id="retry-gmail-btn" class="hidden px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary font-label text-label-sm" data-design-text-token="label-sm">Retry</button>
+                </div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Approve Confirmation Modal -->
+  <div id="approve-modal" class="hidden fixed inset-0 z-50 bg-dark-surface-container-lowest/80 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="approve-modal-title">
+    <div class="w-full max-w-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 id="approve-modal-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Confirm approval</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+        This approval applies strictly to the exact reviewed content (<span class="font-mono text-mono-sm text-light-primary dark:text-dark-primary">Draft v2 · #9f4a2c</span>). Any subsequent edit or regeneration will invalidate this decision.
+      </p>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+        <button type="button" id="cancel-approve" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg" data-design-text-token="label-lg">Cancel</button>
+        <button type="button" id="confirm-approve" class="px-gutter-md py-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-lg" data-design-text-token="label-lg">Approve exact content</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reject Confirmation Modal -->
+  <div id="reject-modal" class="hidden fixed inset-0 z-50 bg-dark-surface-container-lowest/80 flex items-center justify-center p-gutter-md" role="dialog" aria-modal="true" aria-labelledby="reject-modal-title">
+    <div class="w-full max-w-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-danger/50 rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+      <h2 id="reject-modal-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Reject this draft</h2>
+      <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+        Rejected content is blocked from publishing to Docs, Notion, or Gmail drafts.
+      </p>
+      <div class="flex flex-col gap-gutter-xs">
+        <label for="reject-reason" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Rejection reason (optional)</label>
+        <textarea id="reject-reason" rows="3" placeholder="e.g., Unverified ₹199 demat claim must be removed first..." class="w-full rounded bg-light-surface-container-lowest dark:bg-dark-surface-container-lowest border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-body text-body-sm p-gutter-sm focus:ring-danger focus:border-danger"></textarea>
+      </div>
+      <div class="flex items-center justify-end gap-gutter-sm pt-gutter-sm">
+        <button type="button" id="cancel-reject" class="px-gutter-md py-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg" data-design-text-token="label-lg">Cancel</button>
+        <button type="button" id="confirm-reject" class="px-gutter-md py-gutter-sm rounded bg-danger text-on-danger font-label text-label-lg" data-design-text-token="label-lg">Confirm rejection</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const mobileBtn = document.getElementById('mobile-nav-btn');
+    const sidebar = document.getElementById('app-sidebar');
+    if (mobileBtn && sidebar) {
+      mobileBtn.addEventListener('click', () => {
+        sidebar.classList.toggle('hidden');
+        sidebar.classList.toggle('flex');
+      });
+    }
+
+    // Tabs
+    const tabPulse = document.getElementById('tab-pulse');
+    const tabFee = document.getElementById('tab-fee');
+    const panelPulse = document.getElementById('panel-pulse');
+    const panelFee = document.getElementById('panel-fee');
+    function selectTab(activeTab) {
+      const isPulse = activeTab === 'pulse';
+      tabPulse.setAttribute('aria-selected', String(isPulse));
+      tabFee.setAttribute('aria-selected', String(!isPulse));
+      tabPulse.classList.toggle('border-light-primary', isPulse);
+      tabPulse.classList.toggle('dark:border-dark-primary', isPulse);
+      tabPulse.classList.toggle('border-transparent', !isPulse);
+      tabFee.classList.toggle('border-light-primary', !isPulse);
+      tabFee.classList.toggle('dark:border-dark-primary', !isPulse);
+      tabFee.classList.toggle('border-transparent', isPulse);
+      panelPulse.classList.toggle('hidden', !isPulse);
+      panelFee.classList.toggle('hidden', isPulse);
+      if (!isPulse) panelFee.classList.add('flex');
+    }
+    tabPulse.addEventListener('click', () => selectTab('pulse'));
+    tabFee.addEventListener('click', () => selectTab('fee'));
+
+    // Modals & Workflow State
+    let currentVersion = 2;
+    const approveModal = document.getElementById('approve-modal');
+    const rejectModal = document.getElementById('reject-modal');
+    const callout = document.getElementById('decision-callout');
+    const statePill = document.getElementById('current-state-pill');
+    const globalBadge = document.getElementById('global-decision-badge');
+    const historyList = document.getElementById('history-list');
+
+    document.getElementById('btn-approve').addEventListener('click', () => approveModal.classList.remove('hidden'));
+    document.getElementById('cancel-approve').addEventListener('click', () => approveModal.classList.add('hidden'));
+    document.getElementById('btn-reject').addEventListener('click', () => rejectModal.classList.remove('hidden'));
+    document.getElementById('cancel-reject').addEventListener('click', () => rejectModal.classList.add('hidden'));
+
+    function prependHistory(title, note, toneClass) {
+      const li = document.createElement('li');
+      li.className = 'p-gutter-sm rounded bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs';
+      li.innerHTML = `<div class="flex items-center justify-between"><span class="font-label text-label-sm ${toneClass}">${title}</span><span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">Just now</span></div><span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">${note}</span>`;
+      historyList.prepend(li);
+    }
+
+    document.getElementById('confirm-approve').addEventListener('click', () => {
+      approveModal.classList.add('hidden');
+      statePill.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+      statePill.textContent = 'Approved';
+      globalBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container border border-success/30';
+      globalBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-success"></span><span class="font-label text-label-sm">Approved (Draft v${currentVersion})</span>`;
+      callout.className = 'rounded-md p-gutter-md flex items-start gap-gutter-sm bg-success-container border border-success/40 text-on-success-container';
+      document.getElementById('callout-icon').textContent = 'check_circle';
+      document.getElementById('callout-title').textContent = `Draft v${currentVersion} approved for simulated output generation`;
+      document.getElementById('callout-body').textContent = 'Approval is bound to this exact snapshot. Editing or regenerating will invalidate it.';
+      prependHistory(`Draft v${currentVersion} Approved`, 'Exact reviewed content locked', 'text-on-success-container');
+
+      document.getElementById('docs-status-pill').className = 'px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+      document.getElementById('docs-status-pill').textContent = 'Simulated Append OK';
+      document.getElementById('docs-timestamp').textContent = 'Dec 06, 2026 · 02:32 IST';
+
+      document.getElementById('gmail-status-pill').className = 'px-gutter-sm py-gutter-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm';
+      document.getElementById('gmail-status-pill').textContent = 'Simulated Timeout';
+      document.getElementById('gmail-timestamp').textContent = 'Dec 06, 2026 · 02:32 IST';
+      document.getElementById('retry-gmail-btn').classList.remove('hidden');
+    });
+
+    document.getElementById('confirm-reject').addEventListener('click', () => {
+      rejectModal.classList.add('hidden');
+      const reason = document.getElementById('reject-reason').value.trim() || 'No reason provided';
+      statePill.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-danger-container text-on-danger-container font-label text-label-sm';
+      statePill.textContent = 'Rejected';
+      globalBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-danger-container text-on-danger-container border border-danger/30';
+      globalBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-danger"></span><span class="font-label text-label-sm">Rejected (Blocked)</span>`;
+      callout.className = 'rounded-md p-gutter-md flex items-start gap-gutter-sm bg-danger-container border border-danger/40 text-on-danger-container';
+      document.getElementById('callout-icon').textContent = 'block';
+      document.getElementById('callout-title').textContent = 'Rejected content cannot proceed to publishing';
+      document.getElementById('callout-body').textContent = `Reason: ${reason}. Edit or regenerate a new draft version to restart review.`;
+      prependHistory(`Draft v${currentVersion} Rejected`, reason, 'text-on-danger-container');
+    });
+
+    document.getElementById('btn-regenerate').addEventListener('click', () => {
+      currentVersion += 1;
+      statePill.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container font-label text-label-sm';
+      statePill.textContent = 'Draft';
+      globalBadge.className = 'inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container border border-warning/30';
+      globalBadge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-warning"></span><span class="font-label text-label-sm">Draft v${currentVersion} · Prior Decision Invalidated</span>`;
+      document.getElementById('preview-version-label').textContent = `Snapshot: Draft v${currentVersion} · 186 / 250 words`;
+      callout.className = 'rounded-md p-gutter-md flex items-start gap-gutter-sm bg-warning-container border border-warning/40 text-on-warning-container';
+      document.getElementById('callout-icon').textContent = 'info';
+      document.getElementById('callout-title').textContent = `New Draft v${currentVersion} generated — previous decision invalidated`;
+      document.getElementById('callout-body').textContent = 'Review the updated draft before approving or publishing.';
+      prependHistory(`Draft v${currentVersion} Regenerated`, 'Previous approval/rejection invalidated', 'text-on-warning-container');
+    });
+
+    document.getElementById('retry-gmail-btn').addEventListener('click', () => {
+      document.getElementById('gmail-status-pill').className = 'px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container font-label text-label-sm';
+      document.getElementById('gmail-status-pill').textContent = 'Draft Created (Never Sent)';
+      document.getElementById('retry-gmail-btn').classList.add('hidden');
+    });
+  </script>
+
+
+</body></html>
